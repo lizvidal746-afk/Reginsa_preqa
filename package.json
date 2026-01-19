@@ -1,0 +1,39 @@
+{
+  "name": "reginsaqa-automation",
+  "version": "1.0.0",
+  "description": "Automatización de pruebas REGINSAQA - Selenium Grid + Mocha",
+  "main": "index.js",
+  "scripts": {
+    "test": "mocha tests/**/*.test.js --reporter spec --timeout 60000",
+    "test:login": "mocha tests/01-login.test.js --reporter spec --timeout 60000",
+    "test:admin": "mocha tests/02-add-admin.test.js --reporter spec --timeout 60000",
+    "test:parallel": "mocha tests/**/*.test.js --reporter spec --timeout 60000 --parallel --jobs 2",
+    "test:allure": "mocha tests/**/*.test.js --reporter allure-mocha --reportDir reports/allure-results",
+    "allure:report": "allure generate reports/allure-results -c -o reports/allure-report && allure open reports/allure-report",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "keywords": [
+    "selenium",
+    "mocha",
+    "automation",
+    "reginsaqa"
+  ],
+  "author": "Liz Vidal",
+  "license": "MIT",
+  "devDependencies": {
+    "allure-commandline": "^2.36.0",
+    "allure-mocha": "^2.15.1",
+    "chai": "^4.3.10",
+    "dotenv": "^16.3.1",
+    "mocha": "^10.2.0",
+    "mocha-allure-reporter": "^1.4.0",
+    "selenium-webdriver": "^4.15.0"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.2.0",
+    "faker": "^5.5.3",
+    "moment": "^2.29.4"
+  }
+}

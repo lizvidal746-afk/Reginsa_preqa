@@ -1,0 +1,22 @@
+{
+  "administradores": [
+    {
+      "ruc": "20555555551",
+      "razonSocial": "EMPRESA COMERCIAL S.A.C.",
+      "nombreComercial": "EMPRESA COMERCIAL S.A.C.",
+      "estado": "Licenciada"
+    },
+    {
+      "ruc": "20666666662",
+      "razonSocial": "SERVICIOS TECNOLÓGICOS S.A.",
+      "nombreComercial": "SERVICIOS TECNOLÓGICOS S.A.",
+      "estado": "Licenciada"
+    },
+    {
+      "ruc": "20777777773",
+      "razonSocial": "CONSULTORÍA INDUSTRIAL S.A.C.",
+      "nombreComercial": "CONSULTORÍA INDUSTRIAL S.A.C.",
+      "estado": "Licenciada"
+    }
+  ]
+}

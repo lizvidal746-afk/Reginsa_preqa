@@ -1,0 +1,8 @@
+{
+  "spec": "tests/01-login.test.js",
+  "timeout": 120000,
+  "reporter": "mocha-allure-reporter",
+  "reporterOptions": {
+    "resultsDir": "reports/allure-results"
+  }
+}

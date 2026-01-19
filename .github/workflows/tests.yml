@@ -1,0 +1,67 @@
+name: Automated Tests - REGINSAQA
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+    
+    steps:
+    - name: Checkout código
+      uses: actions/checkout@v3
+    
+    - name: Setup Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'
+    
+    - name: Instalar dependencias
+      run: npm ci
+    
+    - name: Iniciar Docker Compose (Selenium Grid)
+      run: |
+        docker-compose up -d
+        sleep 10
+        docker ps
+    
+    - name: Esperar a Selenium Grid
+      run: |
+        timeout 60 bash -c 'until curl -s http://localhost:4444/wd/hub/status; do sleep 1; done' || exit 1
+    
+    - name: Ejecutar tests
+      run: npm run test
+      env:
+        SELENIUM_GRID_URL: http://localhost:4444/wd/hub
+        BASE_URL: https://reginsaqa.sunedu.gob.pe
+        BROWSER: chrome
+    
+    - name: Generar reporte Allure
+      if: always()
+      run: npm run test:allure
+    
+    - name: Subir reporte como artifact
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: allure-report
+        path: reports/allure-report/
+    
+    - name: Subir screenshots como artifact
+      if: always()
+      uses: actions/upload-artifact@v3
+      with:
+        name: screenshots
+        path: reports/screenshots/
+    
+    - name: Detener Docker Compose
+      if: always()
+      run: docker-compose down
